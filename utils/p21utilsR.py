@@ -6,7 +6,7 @@
 import p21
 #import p21swe
 import p21utils
-import p21YogInfo
+#import p21YogInfo
 # --------------------------------------------------
 #Utility functions 
 
@@ -356,7 +356,7 @@ def R13A_ShowTrueDict(desc,tDict):
         return(desc+'<none>')
     #return(D)
 
-
+'''
 def R30_LocateYogs():
     p21.yogsFound = []
     for yogName in list(p21YogInfo.yogText.keys()):                                             # Yog conditions picked up from p21YogInfo.py
@@ -364,7 +364,7 @@ def R30_LocateYogs():
         personList = list(map(lambda e:e['pid']['name'],objList))                               # Convert list of json object to list of string
         if p21.pName in personList:
             p21.yogsFound.append(yogName)
-
+'''
 def R511_parseChartData(c):
 
     #print(c)
