@@ -234,3 +234,50 @@ def augContext(context, **texts):
             sections.append(f"<{name}>\n{content}\n</{name}>")
 
     return "\n\n".join(sections)
+    
+# ---------------------------------------------------------------------------------------
+from pathlib import Path
+
+def genORret(
+    client,
+    role,
+    context,
+    instruction,
+    model,
+    provider,
+    Native_id,
+    cacheDir,
+    effort="medium"
+):
+    cacheDir = Path(cacheDir)
+    cacheDir.mkdir(parents=True, exist_ok=True)
+
+    label = cacheDir.name
+
+    cachedFiles = sorted(cacheDir.glob(f"{Native_id}_*.md"))
+
+    if cachedFiles:
+        MD_FILE = str(cachedFiles[-1])
+        answer = Path(MD_FILE).read_text(encoding="utf-8")
+
+        print(f"{label} loaded: {MD_FILE}")
+
+    else:
+        QUERY = buildQuery(context, instruction)
+
+        answer = callLLM(
+            client=client,
+            role=role,
+            query=QUERY,
+            model=model,
+            provider=provider,
+            effort=effort
+        )
+
+        # Save locally, then copy to Google Drive
+        MD_FILE = saveAnswer(model, answer)
+        _ = saveFirstPass(MD_FILE, Native_id, str(cacheDir))
+
+        print(f"{label} generated and saved: {MD_FILE}")
+
+    return answer, MD_FILE
