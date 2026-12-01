@@ -189,8 +189,9 @@ def AddPlanetaryInformation(lines):
                 f"- Located in Rashi {RName(p21.GRashiN[graha])}"
             )
             
-            
-        if graha in p21.GNksN:
+# drop Nakshatra information from Navamsha report
+#            
+        if p21.AnalysisType != "Navamsa" and graha in p21.GNksN:
             add(
                 f"- Located in Nakshatra {p21.GNksN[graha]} "
                 f"({p21.GNksA[graha]})"
@@ -224,8 +225,9 @@ def AddPlanetaryInformation(lines):
 
         if p21.GRet.get(graha, False):
             add("- Retrograde")
-
-        if graha in p21.GLon:
+# drop Longitude information from Navamsha report
+#  
+        if p21.AnalysisType != "Navamsa" and graha in p21.GLon:
             add(
                 f"- Absolute celestial longitude {p21.GLon[graha]} degrees"
             )
